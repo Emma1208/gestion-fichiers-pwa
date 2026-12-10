@@ -3,7 +3,6 @@ const STATIC_ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './data.json',
   './icon-192.png',
   './icon-512.png'
 ];
@@ -30,11 +29,6 @@ self.addEventListener('fetch', (event) => {
 
   if (request.method !== 'GET') return;
 
-  if (url.pathname.endsWith('/data.json')) {
-    event.respondWith(networkFirstThenCache(request));
-    return;
-  }
-
   event.respondWith(cacheFirstThenNetwork(request));
 });
 
@@ -48,20 +42,6 @@ async function cacheFirstThenNetwork(request) {
     return response;
   } catch {
     return new Response('Hors ligne', { status: 503 });
-  }
-}
-
-async function networkFirstThenCache(request) {
-  const cache = await caches.open(CACHE_NAME);
-  try {
-    const response = await fetch(request);
-    if (response.ok) cache.put(request, response.clone());
-    return response;
-  } catch {
-    const cached = await cache.match(request);
-    return cached || new Response(JSON.stringify({ files: [], memos: [], keys: [], settings: {}, version: 1 }), {
-      headers: { 'Content-Type': 'application/json' }
-    });
   }
 }
 
