@@ -374,6 +374,7 @@ async function deployFile(f){
   status('global','Envoi de l’application…');
   const html=await f.blob.text();
   await put('index.html',utf8ToB64(injectDeploy(html)));
+  await put('.nojekyll','');
   await put('data.json',utf8ToB64(JSON.stringify({files:[],data:{},updatedAt:new Date().toISOString(),version:1},null,2)));
   await put('manifest.json',utf8ToB64(deployManifest(label)));
   await put('sw.js',utf8ToB64(DEPLOY_SW));
