@@ -1,8 +1,19 @@
 {
   "files": [],
   "memos": [],
-  "keys": [],
-  "settings": {},
-  "version": 1,
-  "updatedAt": "2026-12-10T23:00:00.000Z"
+  "vaultMeta": {
+    "usePin": true,
+    "salt": "JzqtGmPD3Cjm9TGLHGXUAg==",
+    "iv": "Ny5Lst7xPpEwnk+g",
+    "ciphertext": ""
+  },
+  "syncConfig": {
+    "id": "syncConfig",
+    "owner": "Emma1208",
+    "name": "gestion-fichiers-pwa",
+    "branch": "main",
+    "path": "data.json"
+  },
+  "exportedAt": "2026-12-11T05:57:46.741Z",
+  "version": 2
 }
